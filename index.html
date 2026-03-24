@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEO / GEO / AEO Market Landscape War Room</title>
+  <style>
+    :root{
+      --bg:#0b0d10;
+      --panel:#151922;
+      --panel2:#1b212c;
+      --border:#2d3645;
+      --text:#f3f5f7;
+      --muted:#a8b1bd;
+      --gold:#d4af37;
+      --goldSoft:#f2d77c;
+      --green:#8ee6b2;
+      --red:#ffb2b2;
+      --blue:#b7d1ff;
+      --warn:#f2d77c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    h1, h2, h3 { margin-top: 0; }
+
+    .sub {
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .grow { flex: 1 1 280px; }
+    .narrow { flex: 0 0 180px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      background: #0f1319;
+      color: var(--text);
+      border: 1px solid #3a4454;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 15px;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    button {
+      background: var(--gold);
+      color: #111;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: #27303c;
+      color: var(--text);
+      border: 1px solid #445061;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .status {
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .error {
+      color: var(--red);
+      margin-top: 12px;
+      white-space: pre-wrap;
+    }
+
+    .warning {
+      background: #2a1f10;
+      color: var(--warn);
+      border: 1px solid #6a5420;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .hidden { display: none; }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .autoGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 1100px) {
+      .grid2, .grid3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .metric .label {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: 8px;
+    }
+
+    .metric .value {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .metric .detail {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 7px 10px;
+      border-radius: 999px;
+      margin: 0 8px 8px 0;
+      font-size: 13px;
+      border: 1px solid transparent;
+    }
+
+    .pill.gold {
+      background: #2d250f;
+      color: var(--goldSoft);
+      border-color: #67531a;
+    }
+
+    .pill.green {
+      background: #153222;
+      color: var(--green);
+      border-color: #28583d;
+    }
+
+    .pill.red {
+      background: #341818;
+      color: var(--red);
+      border-color: #6b3232;
+    }
+
+    .pill.blue {
+      background: #1a273b;
+      color: var(--blue);
+      border-color: #334a70;
+    }
+
+    .small {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .keyValue {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 8px 12px;
+      align-items: start;
+    }
+
+    .keyValue div:nth-child(odd) {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .box {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .boxTitle {
+      color: var(--goldSoft);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      background: #131821;
+      color: var(--goldSoft);
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    .mono {
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #10141a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      color: #d6dde6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>SEO / GEO / AEO Landscape War Room</h1>
+    <div class="sub">
+      Analyze a brand’s organic search posture, answer-engine readiness, AI-search visibility posture,
+      directory dependence risk, and where to invest to win back clicks from directories and AI surfaces.
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="grow">
+          <label for="urlInput">Brand URL or domain to analyze</label>
+          <input id="urlInput" type="text" placeholder="e.g. truthfinder.com or spokeo.com" />
+        </div>
+
+        <div class="narrow">
+          <label for="marketSelect">Market</label>
+          <select id="marketSelect">
+            <option value="people_search" selected>People Search</option>
+            <option value="privacy">Privacy / Data Protection</option>
+            <option value="identity">Identity / Verification</option>
+            <option value="directory">Directory / Local-ish Utility</option>
+          </select>
+        </div>
+
+        <div class="narrow">
+          <label for="deviceSelect">Device</label>
+          <select id="deviceSelect">
+            <option value="mobile" selected>Mobile</option>
+            <option value="desktop">Desktop</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:12px;">
+        <div class="grow">
+          <label for="questionInput">Context / strategic question</label>
+          <textarea id="questionInput" placeholder="Examples:
+- Where should we invest next to win back clicks from directories?
+- Are we too dependent on directory pages?
+- What content/entity strategy should we build for GEO and AEO?
+- What should we fix first for AI search visibility?
+- How do we build click-winning pages beyond directory pages?"></textarea>
+        </div>
+
+        <div class="grow">
+          <label for="searchThemesInput">Search themes or page types you care about (one per line)</label>
+          <textarea id="searchThemesInput" placeholder="people search
+reverse phone lookup
+address lookup
+background check
+public records
+blog / guides
+name pages
+phone pages"></textarea>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:16px;">
+        <div class="narrow">
+          <label for="trafficShareDirectories">Assumed directory traffic share %</label>
+          <input id="trafficShareDirectories" type="number" step="1" value="70" />
+        </div>
+        <div class="narrow">
+          <label for="benchmarkCtr">Click recovery CTR uplift %</label>
+          <input id="benchmarkCtr" type="number" step="0.1" value="8.0" />
+        </div>
+        <div class="narrow">
+          <label for="benchmarkCvr">Organic session to sale CVR %</label>
+          <input id="benchmarkCvr" type="number" step="0.1" value="2.0" />
+        </div>
+        <div class="narrow">
+          <label for="benchmarkMonthlyImpr">Recoverable monthly impressions</label>
+          <input id="benchmarkMonthlyImpr" type="number" step="100" value="50000" />
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:12px;">
+        <button id="runBtn">Run Analysis</button>
+      </div>
+
+      <div id="status" class="status"></div>
+      <div id="error" class="error"></div>
+      <div id="warning" class="warning hidden"></div>
+    </div>
+
+    <div id="results" class="hidden">
+      <div class="grid2">
+        <div class="card">
+          <h2>Executive Summary</h2>
+          <div id="overview" class="keyValue"></div>
+        </div>
+
+        <div class="card">
+          <h2>Trend Radar</h2>
+          <div id="trendRadar"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Scorecard</h2>
+        <div id="scores" class="autoGrid"></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h2>Technical SEO Readiness</h2>
+          <div id="technicalReadiness"></div>
+        </div>
+
+        <div class="card">
+          <h2>GEO / AEO Readiness</h2>
+          <div id="geoAeoReadiness"></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h2>Directory Dependence Risk</h2>
+          <div id="directoryRisk"></div>
+        </div>
+
+        <div class="card">
+          <h2>Click Recovery Opportunity</h2>
+          <div id="clickRecovery"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Where We Need To Invest</h2>
+        <div id="investmentPlan"></div>
+      </div>
+
+      <div class="card">
+        <h2>Priority Roadmap</h2>
+        <div id="roadmap"></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h2>Content / Page-Type Gaps</h2>
+          <div id="contentGaps"></div>
+        </div>
+
+        <div class="card">
+          <h2>Entity / Structured Data Opportunities</h2>
+          <div id="entityOpportunities"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>AI Search / Answer Engine Playbook</h2>
+        <div id="playbook"></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h2>Evidence Extracts</h2>
+          <div id="evidence"></div>
+        </div>
+
+        <div class="card">
+          <h2>Raw Crawl Notes</h2>
+          <div id="notes" class="mono"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const urlInput = document.getElementById("urlInput");
+    const marketSelect = document.getElementById("marketSelect");
+    const deviceSelect = document.getElementById("deviceSelect");
+    const questionInput = document.getElementById("questionInput");
+    const searchThemesInput = document.getElementById("searchThemesInput");
+    const trafficShareDirectories = document.getElementById("trafficShareDirectories");
+    const benchmarkCtr = document.getElementById("benchmarkCtr");
+    const benchmarkCvr = document.getElementById("benchmarkCvr");
+    const benchmarkMonthlyImpr = document.getElementById("benchmarkMonthlyImpr");
+    const runBtn = document.getElementById("runBtn");
+    const statusEl = document.getElementById("status");
+    const errorEl = document.getElementById("error");
+    const warningEl = document.getElementById("warning");
+    const resultsEl = document.getElementById("results");
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function levelClass(level) {
+      const s = String(level || "").toLowerCase();
+      if (s.includes("high")) return "red";
+      if (s.includes("medium")) return "gold";
+      return "green";
+    }
+
+    async function safeJsonFetch(url, options) {
+      const response = await fetch(url, options);
+      const text = await response.text();
+      if (!response.ok) throw new Error(`HTTP ${response.status}: ${text}`);
+      if (!text.trim()) throw new Error("Server returned an empty response.");
+      return JSON.parse(text);
+    }
+
+    function renderOverview(data) {
+      const rows = [
+        ["Analyzed Brand", data.brand_name],
+        ["Domain", data.domain],
+        ["Market", data.market],
+        ["Device", data.device],
+        ["SEO / GEO / AEO Summary", data.summary]
+      ];
+      document.getElementById("overview").innerHTML = rows.map(([k, v]) => `
+        <div>${escapeHtml(k)}</div>
+        <div>${escapeHtml(v)}</div>
+      `).join("");
+    }
+
+    function renderTrendRadar(data) {
+      const rows = data.trend_radar || [];
+      document.getElementById("trendRadar").innerHTML = rows.length
+        ? rows.map(r => `
+          <div class="box" style="margin-bottom:12px;">
+            <div class="boxTitle">${escapeHtml(r.trend)}</div>
+            <div class="small"><strong>Why it matters:</strong> ${escapeHtml(r.why_it_matters)}</div>
+            <div class="small" style="margin-top:6px;"><strong>What to do:</strong> ${escapeHtml(r.what_to_do)}</div>
+            <div class="small" style="margin-top:6px;"><strong>Priority:</strong> ${escapeHtml(r.priority)}</div>
+          </div>
+        `).join("")
+        : `<div class="small">No trend radar returned.</div>`;
+    }
+
+    function renderScores(data) {
+      const map = [
+        ["technical_seo_score", "Technical SEO"],
+        ["entity_readiness_score", "Entity Readiness"],
+        ["geo_readiness_score", "GEO Readiness"],
+        ["aeo_readiness_score", "AEO Readiness"],
+        ["content_depth_score", "Content Depth"],
+        ["click_recovery_score", "Click Recovery"],
+        ["directory_risk_score", "Directory Risk"]
+      ];
+
+      const explanations = data.score_explanations || {};
+      document.getElementById("scores").innerHTML = map.map(([key, label]) => `
+        <div class="metric">
+          <div class="label">${escapeHtml(label)}</div>
+          <div class="value">${escapeHtml(data[key] ?? "")}</div>
+          <div class="detail">${escapeHtml(explanations[key] || "")}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderTechnicalReadiness(data) {
+      const rows = data.technical_findings || [];
+      document.getElementById("technicalReadiness").innerHTML = rows.length
+        ? rows.map(r => `
+          <div class="box" style="margin-bottom:12px;">
+            <div class="boxTitle">${escapeHtml(r.finding)}</div>
+            <div class="small"><strong>Status:</strong> ${escapeHtml(r.status)}</div>
+            <div class="small" style="margin-top:6px;"><strong>Why it matters:</strong> ${escapeHtml(r.why_it_matters)}</div>
+            <div class="small" style="margin-top:6px;"><strong>Recommended action:</strong> ${escapeHtml(r.recommended_action)}</div>
+          </div>
+        `).join("")
+        : `<div class="small">No technical findings returned.</div>`;
+    }
+
+    function renderGeoAeoReadiness(data) {
+      const rows = data.geo_aeo_findings || [];
+      document.getElementById("geoAeoReadiness").innerHTML = rows.length
+        ? rows.map(r => `
+          <div class="box" style="margin-bottom:12px;">
+            <div class="boxTitle">${escapeHtml(r.area)}</div>
+            <div class="small"><strong>Current signal:</strong> ${escapeHtml(r.current_signal)}</div>
+            <div class="small" style="margin-top:6px;"><strong>Gap:</strong> ${escapeHtml(r.gap)}</div>
+            <div class="small" style="margin-top:6px;"><strong>What to build:</strong> ${escapeHtml(r.what_to_build)}</div>
+          </div>
+        `).join("")
+        : `<div class="small">No GEO / AEO findings returned.</div>`;
+    }
+
+    function renderDirectoryRisk(data) {
+      const d = data.directory_dependence || {};
+      document.getElementById("directoryRisk").innerHTML = `
+        <div class="metric">
+          <div class="label">Directory Risk Score</div>
+          <div class="value">${escapeHtml(data.directory_risk_score ?? "")}</div>
+          <div class="detail">${escapeHtml(d.summary || "")}</div>
+        </div>
+        <div class="small" style="margin-top:12px;"><strong>Assumed directory share:</strong> ${escapeHtml(d.assumed_directory_share_pct ?? "")}%</div>
+        <div class="small" style="margin-top:6px;"><strong>Risk level:</strong> ${escapeHtml(d.risk_level || "")}</div>
+        <div class="small" style="margin-top:6px;"><strong>Recommendation:</strong> ${escapeHtml(d.recommendation || "")}</div>
+      `;
+    }
+
+    function renderClickRecovery(data) {
+      const c = data.click_recovery_model || {};
+      document.getElementById("clickRecovery").innerHTML = `
+        <div class="small"><strong>Recoverable monthly impressions:</strong> ${escapeHtml(c.recoverable_monthly_impressions ?? "")}</div>
+        <div class="small" style="margin-top:6px;"><strong>Assumed CTR uplift:</strong> ${escapeHtml(c.assumed_ctr_uplift_pct ?? "")}%</div>
+        <div class="small" style="margin-top:6px;"><strong>Incremental clicks:</strong> ${escapeHtml(c.estimated_incremental_clicks ?? "")}</div>
+        <div class="small" style="margin-top:6px;"><strong>Assumed CVR:</strong> ${escapeHtml(c.assumed_cvr_pct ?? "")}%</div>
+        <div class="small" style="margin-top:6px;"><strong>Estimated incremental sales:</strong> <strong>${escapeHtml(c.estimated_incremental_sales ?? "")}</strong></div>
+        <div class="small" style="margin-top:6px;"><strong>Why:</strong> ${escapeHtml(c.methodology || "")}</div>
+      `;
+    }
+
+    function renderInvestmentPlan(data) {
+      const rows = data.investment_recommendations || [];
+      document.getElementById("investmentPlan").innerHTML = rows.length
+        ? rows.map(r => `
+          <div class="box" style="margin-bottom:12px;">
+            <div class="boxTitle">${escapeHtml(r.investment_area)}</div>
+            <div class="small"><strong>Priority:</strong> ${escapeHtml(r.priority)}</div>
+            <div class="small" style="margin-top:6px;"><strong>Why now:</strong> ${escapeHtml(r.why_now)}</div>
+            <div class="small" style="margin-top:6px;"><strong>What to fund:</strong> ${escapeHtml(r.what_to_fund)}</div>
+            <div class="small" style="margin-top:6px;"><strong>Expected upside:</strong> ${escapeHtml(r.expected_upside)}</div>
+          </div>
+        `).join("")
+        : `<div class="small">No investment recommendations returned.</div>`;
+    }
+
+    function renderRoadmap(data) {
+      const rows = data.priority_roadmap || [];
+      document.getElementById("roadmap").innerHTML = rows.length ? `
+        <table>
+          <thead>
+            <tr>
+              <th>Phase</th>
+              <th>Workstream</th>
+              <th>Goal</th>
+              <th>Why first</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => `
+              <tr>
+                <td>${escapeHtml(r.phase)}</td>
+                <td>${escapeHtml(r.workstream)}</td>
+                <td>${escapeHtml(r.goal)}</td>
+                <td>${escapeHtml(r.why_first)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      ` : `<div class="small">No roadmap returned.</div>`;
+    }
+
+    function renderContentGaps(data) {
+      const rows = data.content_gap_map || [];
+      document.getElementById("contentGaps").innerHTML = rows.length
+        ? rows.map(r => `
+          <div class="box" style="margin-bottom:12px;">
+            <div class="boxTitle">${escapeHtml(r.page_type)}</div>
+            <div class="small"><strong>Gap:</strong> ${escapeHtml(r.gap)}</div>
+            <div class="small" style="margin-top:6px;"><strong>Why it matters:</strong> ${escapeHtml(r.why_it_matters)}</div>
+            <div class="small" style="margin-top:6px;"><strong>Build recommendation:</strong> ${escapeHtml(r.build_recommendation)}</div>
+          </div>
+        `).join("")
+        : `<div class="small">No content gap map returned.</div>`;
+    }
+
+    function renderEntityOpportunities(data) {
+      const rows = data.entity_opportunities || [];
+      document.getElementById("entityOpportunities").innerHTML = rows.length
+        ? rows.map(r => `
+          <div class="box" style="margin-bottom:12px;">
+            <div class="boxTitle">${escapeHtml(r.entity_area)}</div>
+            <div class="small"><strong>Opportunity:</strong> ${escapeHtml(r.opportunity)}</div>
+            <div class="small" style="margin-top:6px;"><strong>Schema / signal:</strong> ${escapeHtml(r.schema_or_signal)}</div>
+            <div class="small" style="margin-top:6px;"><strong>Why it matters:</strong> ${escapeHtml(r.why_it_matters)}</div>
+          </div>
+        `).join("")
+        : `<div class="small">No entity opportunities returned.</div>`;
+    }
+
+    function renderPlaybook(data) {
+      const rows = data.ai_search_playbook || [];
+      document.getElementById("playbook").innerHTML = rows.length
+        ? rows.map(r => `
+          <div class="box" style="margin-bottom:12px;">
+            <div class="boxTitle">${escapeHtml(r.play)}</div>
+            <div class="small"><strong>What it is:</strong> ${escapeHtml(r.description)}</div>
+            <div class="small" style="margin-top:6px;"><strong>Why it matters:</strong> ${escapeHtml(r.why_it_matters)}</div>
+            <div class="small" style="margin-top:6px;"><strong>What to do next:</strong> ${escapeHtml(r.next_step)}</div>
+          </div>
+        `).join("")
+        : `<div class="small">No AI search playbook returned.</div>`;
+    }
+
+    function renderEvidence(data) {
+      const rows = data.evidence_extracts || [];
+      document.getElementById("evidence").innerHTML = rows.length
+        ? `<ul>${rows.map(r => `<li>${escapeHtml(r)}</li>`).join("")}</ul>`
+        : `<div class="small">No evidence returned.</div>`;
+    }
+
+    function renderWarnings(data) {
+      const warnings = [];
+      if (!data.trend_radar?.length) warnings.push("No trend radar returned.");
+      if (!data.investment_recommendations?.length) warnings.push("No investment recommendations returned.");
+      if (!data.priority_roadmap?.length) warnings.push("No priority roadmap returned.");
+      if (!data.ai_search_playbook?.length) warnings.push("No AI search playbook returned.");
+
+      if (warnings.length) {
+        warningEl.classList.remove("hidden");
+        warningEl.innerHTML = `<strong>Missing output coverage:</strong><br>${warnings.map(w => `• ${escapeHtml(w)}`).join("<br>")}`;
+      } else {
+        warningEl.classList.add("hidden");
+        warningEl.innerHTML = "";
+      }
+    }
+
+    function renderResult(data) {
+      resultsEl.classList.remove("hidden");
+      renderOverview(data);
+      renderTrendRadar(data);
+      renderScores(data);
+      renderTechnicalReadiness(data);
+      renderGeoAeoReadiness(data);
+      renderDirectoryRisk(data);
+      renderClickRecovery(data);
+      renderInvestmentPlan(data);
+      renderRoadmap(data);
+      renderContentGaps(data);
+      renderEntityOpportunities(data);
+      renderPlaybook(data);
+      renderEvidence(data);
+      document.getElementById("notes").textContent = (data.crawl_notes || []).join("\n");
+      renderWarnings(data);
+    }
+
+    runBtn.addEventListener("click", async () => {
+      const url = urlInput.value.trim();
+      errorEl.textContent = "";
+      statusEl.textContent = "";
+      warningEl.classList.add("hidden");
+      resultsEl.classList.add("hidden");
+
+      if (!url) {
+        errorEl.textContent = "Please enter a brand URL or domain.";
+        return;
+      }
+
+      runBtn.disabled = true;
+      statusEl.textContent = "Running SEO / GEO / AEO analysis...";
+
+      try {
+        const payload = {
+          url,
+          market: marketSelect.value,
+          device: deviceSelect.value,
+          questions: questionInput.value.trim(),
+          search_themes: searchThemesInput.value
+            .split("\n")
+            .map(x => x.trim())
+            .filter(Boolean),
+          assumed_directory_share_pct: Number(trafficShareDirectories.value || 70),
+          benchmark_ctr_uplift_pct: Number(benchmarkCtr.value || 8),
+          benchmark_cvr_pct: Number(benchmarkCvr.value || 2),
+          recoverable_monthly_impressions: Number(benchmarkMonthlyImpr.value || 50000)
+        };
+
+        const data = await safeJsonFetch("/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        renderResult(data);
+        statusEl.textContent = "Analysis complete.";
+      } catch (err) {
+        errorEl.textContent = err.message || String(err);
+        statusEl.textContent = "";
+      } finally {
+        runBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
